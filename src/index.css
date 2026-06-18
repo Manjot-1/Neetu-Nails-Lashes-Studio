@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Montserrat", system-ui, sans-serif;
+  
+  --color-gold-50: #fbf8f2;
+  --color-gold-100: #f6ecdc;
+  --color-gold-200: #eadebe;
+  --color-gold-300: #dbca99;
+  --color-gold-400: #ccb271;
+  --color-gold-500: #bd9a4e;
+  --color-gold-600: #a7823f;
+  --color-gold-700: #886532;
+  --color-gold-800: #6d502a;
+  --color-gold-900: #553e22;
+
+  --color-luxury-pink-50: #fff5f6;
+  --color-luxury-pink-100: #ffe6e9;
+  --color-luxury-pink-200: #ffccd4;
+  --color-luxury-pink-300: #ffa1af;
+  --color-luxury-pink-400: #ff6e85;
+  --color-luxury-pink-500: #f43f5e;
+}
+
+@layer utilities {
+  .text-glow-gold {
+    text-shadow: 0 0 12px rgba(220, 180, 100, 0.3);
+  }
+  .bg-radial-luxury {
+    background: radial-gradient(circle at top left, var(--color-luxury-pink-50) 0%, #ffffff 60%, var(--font-size-xs) 100%);
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #faf6f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #e1cfb4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ccb271;
+}
+
+/* Smooth behaviors */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #faf6f5;
+  color: #2e2825;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom shimmer animations */
+@keyframes goldShine {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+.gold-shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-shine-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 30%,
+    rgba(255, 255, 255, 0.3) 40%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(45deg);
+  transition: all 0.5s;
+  opacity: 0;
+}
+
+.gold-shine-effect:hover::after {
+  animation: goldShine 1.5s ease;
+  opacity: 1;
+}

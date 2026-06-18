@@ -1,0 +1,6 @@
+{
+  "name": "Neetu Nails and Lashes Studio",
+  "description": "Premium luxury nail art, gel extensions, and lash extension doorstep beauty services across Rishikesh, Dehradun, and Haridwar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
