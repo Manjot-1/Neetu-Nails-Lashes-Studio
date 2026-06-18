@@ -1,7 +1,8 @@
 {
-  "name": "react-example",
+  "name": "neetu-nail-lashes-studio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Premium doorstep aesthetics and custom nail/lash artistry application.",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
